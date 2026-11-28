@@ -1,0 +1,16 @@
+@charset "UTF-8";
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #faebd7;
+}
+
+h1 {
+    background-color: white;
+}
+
+h1#principal {
+    color: white;
+    background-color: #756045;
+
+}
