@@ -1,0 +1,19 @@
+@charset "UTF-8";
+
+body {
+    background-color: #313131;
+}
+
+div {
+    display: inline-block;
+    text-align: center;
+    border: 1px solid #000000;
+    background-color: #757575;
+    height: 200px;
+    width: 200px;
+}   
+
+div:hover {
+    background-color: aliceblue;
+    border: 1px solid #757575;
+}
