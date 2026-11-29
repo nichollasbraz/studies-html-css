@@ -1,0 +1,37 @@
+@charset "UTF-8";
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #faebd7;
+}
+
+p {
+    color: #4b3d2c;
+}
+
+h1#principal {
+    text-align: center;
+    color: white;
+    background-color: #a1845e;
+
+}
+
+.intermediario {
+    color: #b18347;
+}
+
+.avancado {
+    color: #ffa42e;
+}
+
+h1 {
+    color: #a1845e;
+}
+
+h2 {
+    color: #4e402e;
+}
+
+.destaque {
+    background-color: rgba(218, 165, 32, 0.322)
+}

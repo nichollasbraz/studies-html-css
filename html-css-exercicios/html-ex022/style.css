@@ -10,7 +10,8 @@ h1 {
 }
 
 h1#principal {
+    text-align: center;
     color: white;
-    background-color: #756045;
+    background-color: #a1845e;
 
 }
