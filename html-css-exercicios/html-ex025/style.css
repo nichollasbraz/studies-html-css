@@ -1,0 +1,36 @@
+@charset "UTF-8";
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    font-weight: bold;
+    text-decoration: none;
+    color:#13a700;
+}
+
+a:visited {
+    color: #40693b;
+}
+
+a:hover {
+    color: hsl(113, 69%, 70%);
+    text-decoration: underline;
+}
+
+a:active {
+    color:chartreuse;
+}
+
+.especial{
+    background-color: #cbffc4;
+}
+
+.especial:before {
+    content:"* "
+}
+
+.especial:after {
+    content:" *"
+}
