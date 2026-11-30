@@ -1,0 +1,113 @@
+@charset "UTF-8";
+
+@font-face {
+    font-family: "Graphik";
+    src: url("../fonts/Graphik-Light-Trial.otf") format("opentype");
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Graphik";
+    src: url("../fonts/Graphik-Regular-Trial.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Graphik";
+    src: url("../fonts/Graphik-Semibold-Trial.otf") format("opentype");
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Graphik";
+    src: url("../fonts/Graphik-Bold-Trial.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Graphik";
+    src: url("../fonts/Graphik-Black-Trial.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.logo {
+    position: relative;
+    display: block;
+    width: 120px;
+    left: 390px;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+}
+
+.logo-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.logo:hover .logo-fill {
+    opacity: 1;
+}
+
+body {
+    background: #14181c;
+    font-family: Graphik, sans-serif;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 110px;
+    padding: 0 24px;
+    background: #14181c;
+}
+
+.nav {
+    display: flex;
+    gap: 4px;
+    position: relative;
+    top: 1px;
+}
+
+.nav a {
+    padding: 12px 20px;
+    color: transparent;
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-decoration: none;
+    -webkit-text-stroke: 0.5px #9ab;
+    transition: color 0.2s ease, -webkit-text-stroke-color 0.2s ease;
+}
+
+.nav a:hover {
+    color: #fff;
+}
+
+.separador {
+    color:transparent;
+    font-size:20px;
+    font-weight: 900;
+    position: relative;
+    padding: -4px;
+    user-select: none;
+    -webkit-text-stroke: 0.5px #9ab;
+    top: 6.5px;
+}
