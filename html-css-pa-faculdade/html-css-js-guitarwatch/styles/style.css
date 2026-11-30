@@ -45,7 +45,8 @@
     position: relative;
     display: block;
     width: 120px;
-    left: 390px;
+    left: 317px;
+    z-index: 2;
 }
 
 .logo img {
@@ -71,22 +72,45 @@ body {
 }
 
 .header {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     height: 110px;
-    padding: 0 24px;
-    background: #14181c;
+    padding: 0 40px;
+    background: transparent;
+    z-index: 2;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 24, 28, 0.9) 0%,
+        rgba(20, 24, 28, 0.5) 60%,
+        rgba(20, 24, 28, 0) 100%
+    );
+    transition: color 0.5s ease;
+}
+
+.header:hover {
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 24, 28, 0.9) 0%,
+        rgba(20, 24, 28, 0.7) 60%,
+        rgba(20, 24, 28, 0) 100%
+    );
 }
 
 .nav {
     display: flex;
-    gap: 4px;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    gap: 0;
     position: relative;
-    top: 1px;
+    top: -1px;
 }
 
 .nav a {
+    position: relative;
     padding: 12px 20px;
     color: transparent;
     font-size: 20px;
@@ -101,13 +125,90 @@ body {
     color: #fff;
 }
 
+.topo {
+    position: relative;
+    height: 650px;
+    overflow: hidden;
+}
+
+.topo-img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1100px, 80%);    
+    height: 100%;
+    object-fit: cover;
+    object-position: center 10%;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 45%,
+        #000 85%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        #000 45%,
+        #000 85%,
+        transparent 100%
+    );
+}
+
+.topo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(20, 24, 28, 0.3) 0%,
+            rgba(20, 24, 28, 0.5) 60%,
+            #14181c 100%
+        ),
+        radial-gradient(
+            ellipse at center,
+            rgba(20, 24, 28, 0) 55%,
+            #14181c 100%
+        );
+        
+}
+
+
+
 .separador {
-    color:transparent;
-    font-size:20px;
+    color: transparent;
+    font-size: 20px;
     font-weight: 900;
     position: relative;
-    padding: -4px;
-    user-select: none;
+    padding: 0 4px;
     -webkit-text-stroke: 0.5px #9ab;
-    top: 6.5px;
+    user-select: none;
+    top: -4px;
+}
+
+.btn-buscar {
+    padding: 10px 24px;
+    background: transparent;
+    border: 1px solid #9ab;
+    color: transparent;
+    font-family: Graphik, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-text-stroke: 0.5px #9ab;
+    transition: color 0.2s ease, -webkit-text-stroke-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-buscar:hover {
+    color: #fff;
+    -webkit-text-stroke-color: #fff;
+    border-color: #fff;
 }
