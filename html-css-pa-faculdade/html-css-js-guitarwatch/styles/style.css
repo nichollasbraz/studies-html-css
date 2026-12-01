@@ -1,5 +1,7 @@
 @charset "UTF-8";
 
+/* ---------- FONTES ---------- */
+
 @font-face {
     font-family: "Graphik";
     src: url("../fonts/Graphik-Light-Trial.otf") format("opentype");
@@ -35,35 +37,12 @@
     font-style: normal;
 }
 
+/* ---------- BASE ---------- */
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
-
-.logo {
-    position: relative;
-    display: block;
-    width: 120px;
-    left: 317px;
-    z-index: 2;
-}
-
-.logo img {
-    display: block;
-    width: 100%;
-}
-
-.logo-fill {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.logo:hover .logo-fill {
-    opacity: 1;
 }
 
 body {
@@ -71,59 +50,7 @@ body {
     font-family: Graphik, sans-serif;
 }
 
-.header {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 110px;
-    padding: 0 40px;
-    background: transparent;
-    z-index: 2;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(20, 24, 28, 0.9) 0%,
-        rgba(20, 24, 28, 0.5) 60%,
-        rgba(20, 24, 28, 0) 100%
-    );
-    transition: color 0.5s ease;
-}
-
-.header:hover {
-    background: linear-gradient(
-        to bottom,
-        rgba(20, 24, 28, 0.9) 0%,
-        rgba(20, 24, 28, 0.7) 60%,
-        rgba(20, 24, 28, 0) 100%
-    );
-}
-
-.nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1;
-    gap: 0;
-    position: relative;
-    top: -1px;
-}
-
-.nav a {
-    position: relative;
-    padding: 12px 20px;
-    color: transparent;
-    font-size: 20px;
-    font-weight: 900;
-    text-transform: uppercase;
-    text-decoration: none;
-    -webkit-text-stroke: 0.5px #9ab;
-    transition: color 0.2s ease, -webkit-text-stroke-color 0.2s ease;
-}
-
-.nav a:hover {
-    color: #fff;
-}
+/* ---------- TOPO (imagem de fundo) ---------- */
 
 .topo {
     position: relative;
@@ -136,7 +63,7 @@ body {
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: min(1100px, 80%);    
+    width: min(1100px, 80%);
     height: 100%;
     object-fit: cover;
     object-position: center 10%;
@@ -162,9 +89,7 @@ body {
     position: absolute;
     inset: 0;
     z-index: 1;
-    
     pointer-events: none;
-
     background:
         linear-gradient(
             to bottom,
@@ -177,38 +102,212 @@ body {
             rgba(20, 24, 28, 0) 55%,
             #14181c 100%
         );
-        
 }
 
+/* ---------- HEADER (três colunas: logo | nav | busca) ---------- */
 
+.header {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 16px;
+    height: 110px;
+    padding: 0 475px;
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 24, 28, 0.9) 0%,
+        rgba(20, 24, 28, 0.5) 60%,
+        rgba(20, 24, 28, 0) 100%
+    );
+}
+
+.header:hover {
+    background: linear-gradient(
+        to bottom,
+        rgba(20, 24, 28, 0.9) 0%,
+        rgba(20, 24, 28, 0.7) 70%,
+        rgba(20, 24, 28, 0) 100%
+    );
+}
+
+/* ---------- LOGO ---------- */
+
+.logo {
+    position: relative;
+    display: block;
+    z-index: 2;
+    width: clamp(70px, 8vw, 120px);
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+}
+
+.logo-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.logo:hover .logo-fill {
+    opacity: 1;
+}
+
+/* ---------- NAV ---------- */
+
+.nav {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.nav a {
+    position: relative;
+    padding: 12px clamp(6px, 1vw, 20px);
+    color: transparent;
+    font-size: clamp(12px, 1.3vw, 20px);
+    font-weight: 900;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-text-stroke: 0.5px #9ab;
+    text-shadow: 0 0 6px rgba(0, 0, 0, 0.8);
+    transition: color 0.2s ease, -webkit-text-stroke-color 0.2s ease;
+}
+
+.nav a:hover {
+    color: #fff;
+}
 
 .separador {
+    position: relative;
+    top: -5px;
+    padding: 0 3px;
     color: transparent;
     font-size: 20px;
     font-weight: 900;
-    position: relative;
-    padding: 0 4px;
     -webkit-text-stroke: 0.5px #9ab;
     user-select: none;
-    top: -4px;
 }
 
-.btn-buscar {
-    padding: 10px 24px;
+/* ---------- TÍTULO ---------- */
+
+.titulo-main {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 3;
+    font-family: Graphik, sans-serif;
+    font-size: clamp(40px, 5vw, 30px);
+    font-weight: 900;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+
+.conteudo-topo {
+    position: absolute;
+    left: 50%;
+    bottom: 0px;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: min(720px, 90%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.titulo-main {
+    font-family: Graphik, sans-serif;
+    font-size: clamp(32px, 4.5vw, 46px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- PARÁGRAFO DO TÍTULO ---------- */
+
+.paragrafo-main {
+    position: absolute;
+    left: 50%;
+    bottom: 0px;
+    transform: translateX(-50%);
+    z-index: 3;
+    font-family: Graphik, sans-serif;
+    font-size: clamp(13px, 5vw, 10px);
+    font-weight: 400;
+    color: #ffffffc4;
+    text-align: center;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- BUSCA ---------- */
+
+.busca {
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    width: min(480px, 90%);
+    height: 48px;
+    padding: 0 6px 0 1px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.busca:focus-within {
+    border-color: #464d5565;
+}
+
+.busca-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
     background: transparent;
-    border: 1px solid #9ab;
-    color: transparent;
+    color: #7a8590;
     font-family: Graphik, sans-serif;
     font-size: 16px;
-    font-weight: 700;
-    text-transform: uppercase;
-    cursor: pointer;
-    -webkit-text-stroke: 0.5px #9ab;
-    transition: color 0.2s ease, -webkit-text-stroke-color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-buscar:hover {
-    color: #fff;
-    -webkit-text-stroke-color: #fff;
-    border-color: #fff;
+.busca-input::placeholder {
+    color: #7a8590;
 }
+
+.busca-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.busca-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+    background: #7a8590;
+}
+
