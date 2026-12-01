@@ -1,0 +1,155 @@
+@charset "UTF-8";
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Oxanium:wght@200..800&family=Praise&display=swap");
+
+@font-face {
+    font-family: "Idroid";
+    src: url("../fontes/idroid.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+    background-color: var(--cor5);
+}
+
+header {
+    padding: 10px;
+    margin: auto;
+    background: 
+        linear-gradient(
+            to top,
+            var(--cor5) 40%,
+            var(--cor4),
+            var(--cor0)
+        );
+}
+
+img {
+    width: 100%;
+    display: block;
+    margin: auto;
+}
+
+img.bugdroid {
+    width: 45%
+}
+
+.yt {
+    width:100%;
+    display: block;
+    margin: auto;
+}
+
+main {
+    min-width: 280px;
+    max-width: 800px;
+    background-color: #fff;
+    text-align: justify;
+    padding: 15px;
+    margin: auto;
+}
+
+:root {
+    --cor0: #ebe5c5;
+    --cor1: #83e1ad;
+    --cor2: #3ddc84;
+    --cor3: #2fa866;
+    --cor4: #1a5c37;
+    --cor5: #063d1e;
+
+    --fonte-padrao: Arial, Verdana, Helvetica, sans-serif;
+    --fonte-destaque: 'Bebas Neue', sans-serif;
+}
+
+* {
+    font-family: var(--fonte-padrao);
+}
+
+header h1 {
+    font-family: var(--fonte-destaque);
+    color: #fff;
+    font-weight: normal;
+    font-size: 50px;
+}
+
+header p {
+    position: relative;
+    font: var(--fonte-padrao);
+    color: #fff;
+    font-weight: 100px;
+}
+
+nav {
+    background-color: var(--cor5);
+    padding: 15px;
+}
+
+nav a {
+    font-weight: bold;
+    text-decoration: none;
+    color:#fff;
+}
+
+nav a:hover {
+    text-decoration: underline;
+    color: var(--cor1);
+}
+
+span {
+    position: relative;
+    bottom: 5px;
+    padding: 0 6px;
+    font-weight: bold;
+    color: #fff;
+}
+
+span:hover {
+    color: var(--cor1);
+}
+
+article h1 {
+    font-family: 'Idroid';
+    font-weight: normal;
+    font-size: 20px;
+    color: #fff;
+    background: 
+        linear-gradient(
+            to right,
+            var(--cor5) 20%,
+            var(--cor2) 70%,
+            #fff
+        );
+    padding: 5px;
+}
+
+article h2 {
+    font-family: 'Idroid';
+    font-weight: normal;
+    font-size: 15px;
+    color: #fff;
+    background: 
+        linear-gradient(
+            to right,
+            var(--cor5) 20%,
+            var(--cor2) 70%,
+            #fff
+        );  
+    padding: 5px;
+}
+
+article strong {
+    color: var(--cor4);
+}
+
+a {
+    color: var(--cor4);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color:  var(--cor1)
+}
+
