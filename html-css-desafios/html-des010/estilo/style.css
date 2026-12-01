@@ -14,15 +14,10 @@ body {
 }
 
 header {
-    padding: 10px;
+    padding: 15px;
     margin: auto;
-    background: 
-        linear-gradient(
-            to top,
-            var(--cor5) 40%,
-            var(--cor4),
-            var(--cor0)
-        );
+    background-color: #031d0e;
+    border-radius: 5px;
 }
 
 img {
@@ -48,6 +43,8 @@ main {
     text-align: justify;
     padding: 15px;
     margin: auto;
+    border-radius: 5px;
+    box-shadow: 0 0 5px #0000002c ;
 }
 
 :root {
@@ -67,22 +64,29 @@ main {
 }
 
 header h1 {
+    position: relative;
+    top: 14px;
     font-family: var(--fonte-destaque);
     color: #fff;
     font-weight: normal;
     font-size: 50px;
+    text-shadow: 0 0 5px #0000002c;
+    margin: auto;
 }
 
 header p {
     position: relative;
+    bottom: 0px;
     font: var(--fonte-padrao);
     color: #fff;
     font-weight: 100px;
+    text-shadow: 0 0 5px #0000002c;
 }
 
 nav {
     background-color: var(--cor5);
     padding: 15px;
+    text-shadow: 0 0 5px #0000002c;
 }
 
 nav a {
@@ -102,6 +106,7 @@ span {
     padding: 0 6px;
     font-weight: bold;
     color: #fff;
+    text-shadow: 0 2 5px #0000002c;
 }
 
 span:hover {
@@ -121,6 +126,7 @@ article h1 {
             #fff
         );
     padding: 5px;
+    border-radius: 3px;
 }
 
 article h2 {
@@ -136,10 +142,15 @@ article h2 {
             #fff
         );  
     padding: 5px;
+    border-radius: 3px;
 }
 
 article strong {
     color: var(--cor4);
+}
+
+article p {
+    font-size: 14px;
 }
 
 a {
@@ -153,3 +164,45 @@ a:hover {
     color:  var(--cor1)
 }
 
+img {
+    display: block;
+    border-radius: 3px;
+}
+
+aside {
+    background-color: #ebe5c5;
+    border-radius: 3px;
+    padding: 5px;
+}
+
+aside h3 {
+    font-weight: bold;
+    font-size: 20px;
+    color: #fff;
+    border-radius: 3px;
+}
+
+aside p {
+    padding: 5px;
+}
+
+footer {
+    position: relative;
+    top: 10px;
+    background-color: #031d0e;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    margin: auto;
+}
+
+footer p {
+    position: relative;
+    top: 2.7px;
+    color: white;
+    margin: auto;
+}
+
+footer a {
+    color: var(--cor0);
+}
