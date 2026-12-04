@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrições · Maratona Ouro Preto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Hanken+Grotesk:wght@400;600;700;800&family=Newsreader:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/principal.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="inscricoes.html" aria-current="page">Inscrições</a></li>
+        <li><a href="a-cidade.html">A Cidade</a></li>
+        <li><a href="proximas-maratonas.html">Próximas Maratonas</a></li>
+        <li><a href="termo.html">Termo de Responsabilidade</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="carta">
+      <h1>Inscrição</h1>
+      <p>Preencha todos os campos. O formulário só é enviado se o seu IMC estiver entre 17 e 35.</p>
+      <form id="form-inscricao" novalidate>
+        <div class="campo">
+          <label for="nome">Nome completo</label>
+          <input id="nome" name="nome" type="text" autocomplete="name">
+          <p class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="endereco">Endereço</label>
+          <input id="endereco" name="endereco" type="text" autocomplete="street-address">
+          <p class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="filiacao">Filiação (clube ou assessoria)</label>
+          <input id="filiacao" name="filiacao" type="text">
+          <p class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="nascimento">Data de nascimento</label>
+          <input id="nascimento" name="nascimento" type="date">
+          <p class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="peso">Peso (kg)</label>
+          <input id="peso" name="peso" type="number" step="0.1" min="1">
+          <p class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="altura">Altura (cm)</label>
+          <input id="altura" name="altura" type="number" min="1">
+          <p class="erro"></p>
+        </div>
+        <div class="campo">
+          <label for="imc">IMC calculado</label>
+          <output id="imc" class="imc">--</output>
+        </div>
+        <div class="inteiro">
+          <button class="botao" type="submit">Enviar inscrição</button>
+          <p id="mensagem" role="status"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2026 Maratona Ouro Preto. Largada em 13/06/2027.</p>
+  </footer>
+</body>
+</html>

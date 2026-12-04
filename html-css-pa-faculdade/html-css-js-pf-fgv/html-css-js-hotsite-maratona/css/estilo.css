@@ -1,0 +1,236 @@
+/* ==========================================================
+   MARATONA OURO PRETO · identidade visual
+   Paleta (use sempre estes nomes em todas as abas):
+   --mar    #14324d  fundo da página e moldura dos cartões
+   --papel  #f6f1e4  papel do cartão postal
+   --branco #fffdf7  campos de formulário e botões de slider
+   --ouro   #f2b632  destaques e texto de destaque
+   --coral  #ff6f59  botão principal e carimbo
+   --menta  #7fd1b9  anotações manuscritas e foco
+   Raio único: --raio (cards, molduras, botões, campos)
+   Espaçamentos: --espaco-s / m / l / xl
+   Fontes: Hanken Grotesk (texto), Newsreader (títulos), Caveat (à mão)
+   ========================================================== */
+:root{
+  --mar:#14324d;
+  --papel:#f6f1e4;
+  --branco:#fffdf7;
+  --ouro:#f2b632;
+  --coral:#ff6f59;
+  --menta:#7fd1b9;
+  --raio:8px;
+  --espaco-s:.6rem;
+  --espaco-m:1.2rem;
+  --espaco-l:2.2rem;
+  --espaco-xl:3.6rem;
+  --sombra-cartao:0 14px 28px -12px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:"Hanken Grotesk",Arial,sans-serif;
+  font-size:1.08rem;line-height:1.6;
+  color:var(--papel);
+  background-color:var(--mar);
+  background-image:
+    linear-gradient(rgba(246,241,228,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(246,241,228,.05) 1px,transparent 1px);
+  background-size:32px 32px;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5vw,3.5rem)}
+h2{font-size:2rem;margin-bottom:var(--espaco-m)}
+a{color:inherit}
+
+/* Navbar: única barra do topo, com degradê que fica mais forte no hover */
+.topo{position:relative;overflow:hidden;padding:1.1rem 5%}
+.topo::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,0) 100%);
+  opacity:.3;transition:opacity .5s ease;
+}
+.topo:hover::before{opacity:1}
+.topo nav{position:relative;z-index:1}
+.topo ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .6rem;list-style:none}
+.topo a{
+  display:block;font-weight:600;text-decoration:none;
+  padding:.35rem .85rem;transition:color .3s;
+}
+.topo a:hover{color:var(--ouro)}
+.topo a[aria-current="page"]{font-weight:800;color:var(--papel)}
+
+/* Conteúdo */
+main{
+  flex:1;width:min(1100px,92%);margin:var(--espaco-l) auto var(--espaco-xl);
+  display:flex;flex-direction:column;gap:var(--espaco-xl);
+}
+
+/* Cartão postal: moldura da mesma cor do fundo */
+.carta{
+  position:relative;background:var(--papel);color:var(--mar);
+  border:10px solid var(--papel);border-radius:var(--raio);box-shadow:var(--sombra-cartao);
+  padding:var(--espaco-l);
+}
+.carta::before{
+  content:"";position:absolute;inset:8px;
+  border:1px dashed rgba(20,50,77,.25);border-radius:4px;pointer-events:none;
+}
+.carta h1,.carta h2{color:var(--mar)}
+.carta p + p{margin-top:var(--espaco-s)}
+
+/* Botões */
+.botao{
+  display:inline-block;font:inherit;font-weight:700;text-decoration:none;
+  color:var(--mar);background:var(--coral);
+  border:0;border-radius:var(--raio);padding:.8rem 1.5rem;cursor:pointer;
+  transition:background .2s,transform .2s;
+}
+.botao:hover{background:var(--ouro)}
+.botao.secundario{background:var(--papel);color:var(--mar);transform:rotate(-1.5deg)}
+.botao.secundario:hover{background:var(--ouro);transform:rotate(0)}
+.botao:disabled{background:#8ca0b0;cursor:not-allowed;transform:none}
+.botao:focus-visible,.topo a:focus-visible,.foto:focus-visible,.seta:focus-visible,.pontos button:focus-visible{
+  outline:3px solid var(--menta);outline-offset:3px;
+}
+
+/* Início */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--espaco-xl);align-items:center}
+.hero h1{color:var(--ouro);margin-bottom:var(--espaco-m)}
+.hero .lead{font-size:1.2rem;margin:var(--espaco-m) 0 var(--espaco-l);max-width:36ch}
+.rabisco{font-family:"Caveat",cursive;font-weight:600;font-size:1.8rem;color:var(--menta);line-height:1}
+.acoes{display:flex;flex-wrap:wrap;gap:var(--espaco-m)}
+.contagem-cartao{transform:rotate(1.2deg)}
+.carimbo{
+  position:absolute;top:-18px;right:-14px;z-index:2;
+  padding:.55rem .9rem;
+  background:var(--coral);color:#fff;
+  border:2px solid #fff;outline:1px solid #fff;outline-offset:-6px;
+  border-radius:var(--raio);
+  font-family:"Newsreader",Georgia,serif;font-size:1rem;line-height:1.15;text-align:center;
+  transform:rotate(-6deg);
+}
+.carimbo b{display:block;font-weight:700;font-size:1.25rem}
+.contagem{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--espaco-s);margin:var(--espaco-m) 0}
+.contagem div{background:var(--mar);color:var(--ouro);border-radius:var(--raio);padding:1rem .4rem .7rem;text-align:center}
+.contagem strong{display:block;font-family:"Newsreader",Georgia,serif;font-size:2.3rem;font-weight:600;line-height:1;margin-bottom:.35rem}
+.contagem span{font-size:.9rem}
+
+/* Carrossel: a legenda fica fixa, só troca a imagem e o texto */
+.carrossel{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--espaco-m)}
+.slider{
+  position:relative;background:var(--papel);
+  border:10px solid var(--papel);border-radius:var(--raio);box-shadow:var(--sombra-cartao);
+}
+.trilho{position:relative;height:380px;border-radius:4px;overflow:hidden;background:var(--mar)}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease}
+.slide.ativo{opacity:1}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
+.legenda-fixa{
+  position:absolute;left:var(--espaco-m);bottom:var(--espaco-m);z-index:1;
+  max-width:min(80%,400px);
+  background:var(--papel);color:var(--mar);padding:var(--espaco-m) 1.3rem;border-radius:var(--raio);
+  box-shadow:0 6px 14px rgba(0,0,0,.35);
+}
+.legenda-fixa h3{font-size:1.6rem}
+.legenda-fixa p{font-size:.98rem}
+.seta{
+  display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;
+  background:var(--papel);color:var(--mar);cursor:pointer;box-shadow:var(--sombra-cartao);
+  transition:background .2s;
+}
+.seta:hover{background:var(--ouro)}
+.seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pontos{display:flex;justify-content:center;gap:var(--espaco-s);margin-top:var(--espaco-m)}
+.pontos button{width:14px;height:14px;border-radius:50%;border:2px solid var(--papel);background:transparent;cursor:pointer}
+.pontos .ativo{background:var(--ouro);border-color:var(--ouro)}
+.creditos{font-size:.85rem;opacity:.8;margin-top:var(--espaco-s);text-align:right}
+
+/* Galeria: fotos como cartões postais espalhados */
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--espaco-l) var(--espaco-m)}
+.foto-cartao{
+  margin:0;background:var(--papel);border-radius:var(--raio);padding:10px 10px var(--espaco-m);
+  box-shadow:0 10px 22px -10px rgba(0,0,0,.7);transition:transform .25s;
+}
+.foto-cartao:nth-child(3n+1){transform:rotate(-1.6deg)}
+.foto-cartao:nth-child(3n+2){transform:rotate(1.1deg)}
+.foto-cartao:nth-child(3n){transform:rotate(-.6deg)}
+.foto-cartao:hover{transform:rotate(0) scale(1.03)}
+.foto{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.foto-cartao figcaption{margin-top:var(--espaco-s);color:var(--mar);font-family:"Caveat",cursive;font-weight:600;font-size:1.5rem;text-align:center;line-height:1.1}
+
+/* Verso do cartão: janela centralizada ao clicar na foto */
+dialog{
+  margin:auto;border:0;padding:0;width:min(640px,94%);
+  background:transparent;color:var(--mar);
+}
+dialog::backdrop{background:rgba(20,50,77,.85)}
+.postal{background:var(--papel);border:10px solid var(--papel);border-radius:var(--raio);box-shadow:var(--sombra-cartao);overflow:hidden}
+.postal img{display:block;width:100%;max-height:54vh;object-fit:cover}
+.verso{padding:var(--espaco-m) var(--espaco-l) var(--espaco-l);display:grid;gap:var(--espaco-s)}
+.verso h3{font-size:1.9rem}
+.verso p{font-size:1.03rem}
+.verso form{text-align:right;margin-top:var(--espaco-s)}
+
+/* Formulário */
+form#form-inscricao{display:grid;grid-template-columns:1fr 1fr;gap:var(--espaco-m) var(--espaco-l);margin-top:var(--espaco-m)}
+.campo{display:flex;flex-direction:column;gap:.35rem}
+.campo label{font-weight:700}
+.campo input{
+  font:inherit;padding:.6rem .8rem;color:var(--mar);
+  border:2px solid var(--mar);border-radius:var(--raio);background:var(--branco);
+}
+.campo input:focus{outline:3px solid var(--ouro);outline-offset:1px}
+.campo input.invalido{border-color:#b3261e;background:#fde8e6}
+.imc{font-family:"Newsreader",Georgia,serif;font-size:1.6rem;font-weight:600;background:var(--ouro);color:var(--mar);border-radius:var(--raio);padding:.2rem .8rem;text-align:center}
+.erro{min-height:1.2em;font-size:.9rem;font-weight:700;color:#b3261e}
+.inteiro{grid-column:1/-1;display:flex;align-items:center;gap:var(--espaco-m);flex-wrap:wrap}
+#mensagem{font-weight:700}
+
+/* Próximas maratonas */
+.calendario{list-style:none;display:grid;gap:var(--espaco-m)}
+.evento{display:flex;align-items:center;gap:var(--espaco-m);padding:var(--espaco-m) var(--espaco-l)}
+.evento time{flex:0 0 84px;text-align:center;background:var(--mar);color:var(--ouro);border-radius:var(--raio);padding:.4rem 0;font-weight:700}
+.evento time b{display:block;font-family:"Newsreader",Georgia,serif;font-size:2.1rem;font-weight:600;line-height:1}
+.evento h3{font-size:1.4rem}
+.local{font-size:.95rem;opacity:.85}
+
+/* Termo */
+object.pdf{display:block;width:100%;height:480px;margin-top:var(--espaco-m);border:2px solid var(--mar);border-radius:var(--raio);background:#fff}
+.aceite{display:flex;align-items:center;gap:.6rem;margin:var(--espaco-l) 0 var(--espaco-m);font-weight:700;cursor:pointer}
+.aceite input{width:22px;height:22px;accent-color:var(--coral)}
+
+/* FAQ */
+.faq{display:grid;gap:var(--espaco-m)}
+.faq details{background:var(--papel);color:var(--mar);border-radius:var(--raio);padding:var(--espaco-m) var(--espaco-l);border-left:6px solid var(--ouro);box-shadow:var(--sombra-cartao)}
+.faq details[open]{border-left-color:var(--coral)}
+.faq summary{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.3rem;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{margin-top:var(--espaco-s)}
+.rotulo{
+  display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;
+  background:var(--mar);color:var(--ouro);font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1rem;
+  margin-right:.6rem;vertical-align:middle;
+}
+.rotulo.r{background:var(--menta);color:var(--mar)}
+
+/* Rodapé */
+.rodape{text-align:center;padding:var(--espaco-l) 5%;color:var(--ouro);font-weight:700}
+
+/* Telas menores */
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:var(--espaco-l)}
+  .carimbo{right:-4px;font-size:.9rem}
+  .contagem{grid-template-columns:repeat(2,1fr)}
+  .trilho{height:320px}
+  .legenda-fixa{left:.7rem;bottom:.7rem;max-width:calc(100% - 1.4rem)}
+  form#form-inscricao{grid-template-columns:1fr}
+  object.pdf{height:360px}
+  .evento{flex-direction:row}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important}
+}

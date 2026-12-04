@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termo de Responsabilidade · Maratona Ouro Preto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Hanken+Grotesk:wght@400;600;700;800&family=Newsreader:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/principal.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="inscricoes.html">Inscrições</a></li>
+        <li><a href="a-cidade.html">A Cidade</a></li>
+        <li><a href="proximas-maratonas.html">Próximas Maratonas</a></li>
+        <li><a href="termo.html" aria-current="page">Termo de Responsabilidade</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="carta">
+      <h1>Termo de Responsabilidade</h1>
+      <p>Leia o termo abaixo. Para continuar para a inscrição, marque o aceite.</p>
+      <object class="pdf" data="docs/termo-de-responsabilidade.pdf" type="application/pdf">
+        <p>Seu navegador não mostrou o PDF. <a href="docs/termo-de-responsabilidade.pdf">Abrir o termo em outra aba</a>.</p>
+      </object>
+      <label class="aceite"><input type="checkbox" id="aceite"> Li e aceito o termo de responsabilidade.</label>
+      <button class="botao" id="continuar" type="button" disabled>Continuar para a inscrição</button>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2026 Maratona Ouro Preto. Largada em 13/06/2027.</p>
+  </footer>
+</body>
+</html>

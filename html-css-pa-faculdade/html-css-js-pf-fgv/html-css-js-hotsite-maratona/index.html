@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início · Maratona Ouro Preto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Hanken+Grotesk:wght@400;600;700;800&family=Newsreader:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/principal.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="inscricoes.html">Inscrições</a></li>
+        <li><a href="a-cidade.html">A Cidade</a></li>
+        <li><a href="proximas-maratonas.html">Próximas Maratonas</a></li>
+        <li><a href="termo.html">Termo de Responsabilidade</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="rabisco">uma corrida entre igrejas barrocas e ladeiras de pedra</p>
+        <h1>Maratona de Ouro Preto</h1>
+        <p class="lead">Percursos de 5 km a 42 km entre igrejas barrocas e pedra-sabão. Cada subida termina numa vista de cartão postal.</p>
+        <div class="acoes">
+          <a class="botao" href="inscricoes.html">Quero me inscrever</a>
+          <a class="botao secundario" href="a-cidade.html">Conhecer a cidade</a>
+        </div>
+      </div>
+
+      <div class="carta contagem-cartao">
+        <span class="carimbo" aria-hidden="true">inscrições<b>abertas</b></span>
+        <h2>Faltam</h2>
+        <div class="contagem" id="contagem">
+          <div><strong id="dias">00</strong><span>dias</span></div>
+          <div><strong id="horas">00</strong><span>horas</span></div>
+          <div><strong id="minutos">00</strong><span>min</span></div>
+          <div><strong id="segundos">00</strong><span>seg</span></div>
+        </div>
+        <p>Largada em 13 de junho de 2027, às 7h.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="titulo-destaques">
+      <h2 id="titulo-destaques">Em destaque</h2>
+      <div class="carrossel">
+        <button class="seta" id="anterior" aria-label="Slide anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <div class="slider">
+          <div class="trilho" id="trilho">
+            <article class="slide ativo" data-titulo="Largada no centro" data-texto="Tudo começa no centro histórico, com a multidão de corredores.">
+              <img src="https://images.pexels.com/photos/4083914/pexels-photo-4083914.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Corredores em uma corrida de rua na cidade">
+            </article>
+            <article class="slide" data-titulo="Percursos para todos" data-texto="De 5 km a 42 km, com subidas e vistas de tirar o fôlego.">
+              <img src="https://images.pexels.com/photos/2421564/pexels-photo-2421564.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Dois corredores disputando uma prova de rua">
+            </article>
+            <article class="slide" data-titulo="Chegada e medalha" data-texto="Quem cruza a linha de chegada leva a medalha da edição.">
+              <img src="https://images.pexels.com/photos/2719567/pexels-photo-2719567.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Corredor comemorando ao cruzar a linha de chegada">
+            </article>
+            <article class="slide" data-titulo="Cidade barroca" data-texto="Ouro Preto é Patrimônio Mundial da UNESCO desde 1980.">
+              <img src="img/cidade-1.jpg" alt="Fachada da Igreja de São Francisco de Assis em Ouro Preto">
+            </article>
+            <article class="slide" data-titulo="Vagas limitadas" data-texto="Garanta a sua inscrição antes que acabe.">
+              <img src="https://images.pexels.com/photos/10098660/pexels-photo-10098660.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Atleta correndo com público ao redor">
+            </article>
+            <div class="legenda-fixa">
+              <h3 id="legenda-titulo">Largada no centro</h3>
+              <p id="legenda-texto">Tudo começa no centro histórico, com a multidão de corredores.</p>
+            </div>
+          </div>
+        </div>
+        <button class="seta" id="proximo" aria-label="Próximo slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="pontos">
+        <button class="ativo" aria-label="Slide 1"></button>
+        <button aria-label="Slide 2"></button>
+        <button aria-label="Slide 3"></button>
+        <button aria-label="Slide 4"></button>
+        <button aria-label="Slide 5"></button>
+      </div>
+      <p class="creditos">Fotos do carrossel: Pexels (licença gratuita). Foto da cidade: acervo do projeto.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2026 Maratona Ouro Preto. Largada em 13/06/2027.</p>
+  </footer>
+</body>
+</html>
